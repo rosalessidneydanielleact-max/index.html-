@@ -1,0 +1,1607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLMun Campus QR System</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root {
+  --olive: #687443;
+  --olive2: #849258;
+  --cream: #f3eddd;
+  --cream2: #e6dcc5;
+  --brown: #4b3523;
+  --dark: #352517;
+  --gold: #b9a16c;
+  --white: #fffdf8;
+  --red: #b84c40;
+  --green: #55754b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: var(--cream);
+  color: var(--brown);
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 15px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+button:hover {
+  opacity: .88;
+  transform: translateY(-1px);
+}
+
+.primary {
+  background: var(--olive);
+  color: white;
+}
+
+.secondary {
+  background: var(--cream2);
+  color: var(--brown);
+}
+
+.danger {
+  background: var(--red);
+  color: white;
+}
+
+.success {
+  background: var(--green);
+  color: white;
+}
+
+.small {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #c9bea8;
+  border-radius: 9px;
+  background: white;
+  color: var(--brown);
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--olive);
+}
+
+textarea {
+  resize: vertical;
+}
+
+label {
+  font-size: 13px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.card {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #35251712;
+  margin-bottom: 17px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+}
+
+.muted {
+  color: #8a806e;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  background: var(--cream2);
+}
+
+.badge.approved {
+  background: #dce8d4;
+  color: #3c6035;
+}
+
+.badge.pending {
+  background: #f5e5bb;
+  color: #866321;
+}
+
+.badge.rejected {
+  background: #f3d7d2;
+  color: #9b3e32;
+}
+
+.badge.active {
+  background: #dce8d4;
+  color: #3c6035;
+}
+
+.header {
+  background: var(--dark);
+  color: white;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--dark);
+}
+
+.brand h1 {
+  font-size: 17px;
+}
+
+.brand p {
+  font-size: 11px;
+  opacity: .7;
+  margin-top: 4px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.center {
+  max-width: 500px;
+  margin: 35px auto;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.portal-card {
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 23px;
+  transition: .2s;
+}
+
+.portal-card:hover {
+  border-color: var(--olive);
+  transform: translateY(-3px);
+}
+
+.portal-icon {
+  font-size: 34px;
+  margin-bottom: 13px;
+}
+
+.portal-card h3 {
+  margin-bottom: 7px;
+}
+
+.portal-card p {
+  font-size: 13px;
+  color: #837967;
+  line-height: 1.5;
+}
+
+.form-card {
+  max-width: 470px;
+  margin: 20px auto;
+}
+
+.form-title {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.form-title h2 {
+  margin-bottom: 7px;
+}
+
+.form-title p {
+  font-size: 13px;
+  color: #847967;
+}
+
+.link {
+  color: var(--olive);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.full {
+  width: 100%;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 78px);
+}
+
+.sidebar {
+  background: var(--brown);
+  color: white;
+  padding: 20px 12px;
+}
+
+.sidebar h3 {
+  font-size: 13px;
+  opacity: .6;
+  padding: 5px 12px 15px;
+}
+
+.nav-btn {
+  width: 100%;
+  text-align: left;
+  color: #eee5d3;
+  background: transparent;
+  margin-bottom: 5px;
+  padding: 12px;
+  border-radius: 9px;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: var(--olive);
+  color: white;
+}
+
+.main {
+  padding: 25px;
+  min-width: 0;
+}
+
+.welcome {
+  margin-bottom: 20px;
+}
+
+.welcome h2 {
+  margin-bottom: 6px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: var(--white);
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.stat h2 {
+  font-size: 25px;
+  margin-top: 8px;
+}
+
+.stat p {
+  font-size: 12px;
+  color: #847967;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e8dfcf;
+  font-size: 13px;
+}
+
+th {
+  background: #f4efdf;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 15px;
+  color: #887d6b;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.info {
+  background: #f6f1e5;
+  padding: 13px;
+  border-radius: 10px;
+}
+
+.info p {
+  color: #8a806e;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.info strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.qr-area {
+  text-align: center;
+}
+
+.qr-box {
+  background: white;
+  display: inline-block;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 12px auto;
+}
+
+#qrCode img, #qrCode canvas {
+  margin: auto;
+}
+
+.log-item {
+  border-left: 3px solid var(--olive);
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #f8f4e9;
+  border-radius: 0 8px 8px 0;
+}
+
+.log-item p {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.log-item small {
+  color: #8a806e;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark);
+  color: white;
+  padding: 13px 18px;
+  border-radius: 10px;
+  z-index: 999;
+  box-shadow: 0 5px 20px #0003;
+  font-size: 13px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.row > * {
+  flex: 1;
+}
+
+@media(max-width: 750px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .nav-btn {
+    width: auto;
+    margin: 0;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .main {
+    padding: 15px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    padding: 13px;
+  }
+
+  .brand h1 {
+    font-size: 14px;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">P</div>
+    <div>
+      <h1>PLMun Campus QR System</h1>
+      <p>Campus Identification & Information Management</p>
+    </div>
+  </div>
+  <button class="secondary small hidden" id="logoutBtn" onclick="logout()">Logout</button>
+</header>
+
+<div id="app"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* ==============================
+   DATABASE / LOCAL STORAGE
+============================== */
+
+const DB_KEY = "plmun_qr_demo_database_v1";
+
+function loadDB() {
+  const saved = localStorage.getItem(DB_KEY);
+
+  if (saved) {
+    return JSON.parse(saved);
+  }
+
+  const initial = {
+    users: [
+      {
+        id: "ADMIN-001",
+        username: "admin",
+        password: "admin123",
+        name: "System Administrator",
+        role: "Admin",
+        status: "Approved",
+        token: "ADMIN-DEMO-TOKEN",
+        created: new Date().toISOString()
+      },
+      {
+        id: "PERSONNEL-001",
+        username: "personnel",
+        password: "staff123",
+        name: "Campus Personnel",
+        role: "Personnel",
+        status: "Approved",
+        token: "PERSONNEL-DEMO-TOKEN",
+        created: new Date().toISOString()
+      },
+      {
+        id: "STUDENT-001",
+        username: "student",
+        password: "student123",
+        name: "Juan Dela Cruz",
+        firstName: "Juan",
+        lastName: "Dela Cruz",
+        studentNumber: "2026-00001",
+        course: "Associate in Computer Technology",
+        year: "2nd Year",
+        email: "student@example.com",
+        role: "Student",
+        status: "Approved",
+        token: "STUDENT-DEMO-QR-001",
+        created: new Date().toISOString()
+      }
+    ],
+    logs: []
+  };
+
+  localStorage.setItem(DB_KEY, JSON.stringify(initial));
+  return initial;
+}
+
+let db = loadDB();
+let currentUser = null;
+let currentPortal = "";
+let currentPage = "";
+
+function saveDB() {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+
+function refreshDB() {
+  db = loadDB();
+}
+
+function uid(prefix) {
+  return prefix + "-" + Math.random().toString(36).substring(2, 9).toUpperCase();
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(c) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c];
+  });
+}
+
+function toast(message) {
+  const box = document.getElementById("toast");
+  box.textContent = message;
+  box.classList.remove("hidden");
+
+  setTimeout(() => {
+    box.classList.add("hidden");
+  }, 2500);
+}
+
+function addLog(action, details, userId = "") {
+  db.logs.unshift({
+    id: uid("LOG"),
+    action,
+    details,
+    userId,
+    actor: currentUser ? currentUser.name : "System",
+    time: new Date().toLocaleString()
+  });
+
+  saveDB();
+}
+
+/* ==============================
+   PORTAL SELECTOR
+============================== */
+
+function showPortalSelection() {
+  currentUser = null;
+  currentPortal = "";
+
+  document.getElementById("logoutBtn").classList.add("hidden");
+
+  document.getElementById("app").innerHTML = `
+    <div class="container center">
+      <div class="text-center">
+        <h2>Welcome to PLMun</h2>
+        <p class="muted">Select the portal you are authorized to access.</p>
+      </div>
+
+      <div class="portal-grid">
+        <div class="portal-card" onclick="selectPortal('admin')">
+          <div class="portal-icon">🏛️</div>
+          <h3>Administrative Portal</h3>
+          <p>Restricted to authorized administrators and campus personnel.</p>
+        </div>
+
+        <div class="portal-card" onclick="selectPortal('user')">
+          <div class="portal-icon">🎓</div>
+          <h3>User Portal</h3>
+          <p>For student registration, student accounts, and visitors.</p>
+        </div>
+      </div>
+
+      <div class="card text-center" style="margin-top:25px">
+        <h3>Demo Accounts</h3>
+        <p class="muted">Administrator: admin / admin123</p>
+        <p class="muted">Personnel: personnel / staff123</p>
+        <p class="muted">Student: student / student123</p>
+      </div>
+    </div>
+  `;
+}
+
+function selectPortal(portal) {
+  currentPortal = portal;
+  showLogin(portal);
+}
+
+/* ==============================
+   LOGIN
+============================== */
+
+function showLogin(portal) {
+  const adminPortal = portal === "admin";
+
+  document.getElementById("app").innerHTML = `
+    <div class="container">
+      <div class="card form-card">
+        <div class="form-title">
+          <h2>${adminPortal ? "Administrative Portal" : "Student & Visitor Portal"}</h2>
+          <p>${adminPortal ? "Authorized personnel login only" : "Login to your account"}</p>
+        </div>
+
+        <form onsubmit="login(event,'${portal}')">
+          <div class="field">
+            <label>Username</label>
+            <input id="loginUsername" required placeholder="Enter username">
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <input id="loginPassword" type="password" required placeholder="Enter password">
+          </div>
+
+          <button class="primary full">Login</button>
+        </form>
+
+        ${adminPortal ? `
+          <p class="text-center muted" style="margin-top:15px">
+            Administrative access is restricted.
+          </p>
+        ` : `
+          <p class="text-center" style="margin-top:15px;font-size:13px">
+            Don't have an account?
+            <span class="link" onclick="showRegister()">Register here</span>
+          </p>
+        `}
+
+        <p class="text-center" style="margin-top:18px">
+          <span class="link" onclick="showPortalSelection()">← Back to portal selection</span>
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+function login(event, portal) {
+  event.preventDefault();
+  refreshDB();
+
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const user = db.users.find(u =>
+    u.username === username && u.password === password
+  );
+
+  if (!user) {
+    toast("Invalid username or password.");
+    return;
+  }
+
+  if (portal === "admin") {
+    if (!["Admin", "Personnel"].includes(user.role)) {
+      toast("This account cannot access the Administrative Portal.");
+      return;
+    }
+  } else {
+    if (!["Student", "Visitor"].includes(user.role)) {
+      toast("This account cannot access the User Portal.");
+      return;
+    }
+  }
+
+  if (user.status !== "Approved") {
+    toast("Your account is " + user.status + ".");
+    return;
+  }
+
+  currentUser = user;
+  currentPortal = portal;
+
+  document.getElementById("logoutBtn").classList.remove("hidden");
+
+  addLog("LOGIN", user.name + " logged in.", user.id);
+
+  if (user.role === "Admin") {
+    renderAdmin("dashboard");
+  } else if (user.role === "Personnel") {
+    renderPersonnel("dashboard");
+  } else {
+    renderUser("dashboard");
+  }
+}
+
+/* ==============================
+   REGISTRATION
+============================== */
+
+function showRegister() {
+  document.getElementById("app").innerHTML = `
+    <div class="container">
+      <div class="card form-card">
+        <div class="form-title">
+          <h2>Account Registration</h2>
+          <p>Register as a student or campus visitor.</p>
+        </div>
+
+        <form onsubmit="registerUser(event)">
+          <div class="field">
+            <label>Account Type</label>
+            <select id="regRole" onchange="updateRegistrationFields()">
+              <option value="Student">Student</option>
+              <option value="Visitor">Visitor</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>First Name</label>
+            <input id="regFirst" required>
+          </div>
+
+          <div class="field">
+            <label>Last Name</label>
+            <input id="regLast" required>
+          </div>
+
+          <div class="field">
+            <label>Username</label>
+            <input id="regUsername" required>
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <input id="regPassword" type="password" required minlength="4">
+          </div>
+
+          <div class="field">
+            <label>Email Address</label>
+            <input id="regEmail" type="email" required>
+          </div>
+
+          <div id="studentFields">
+            <div class="field">
+              <label>Student Number</label>
+              <input id="regStudentNo" placeholder="Student number">
+            </div>
+
+            <div class="field">
+              <label>Course / Program</label>
+              <input id="regCourse" placeholder="Course or program">
+            </div>
+
+            <div class="field">
+              <label>Year Level</label>
+              <select id="regYear">
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+                <option>5th Year</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="visitorFields" class="hidden">
+            <div class="field">
+              <label>Purpose of Visit</label>
+              <textarea id="regPurpose" rows="3"></textarea>
+            </div>
+
+            <div class="field">
+              <label>Office / Person to Visit</label>
+              <input id="regOffice">
+            </div>
+
+            <div class="field">
+              <label>Visit Date</label>
+              <input id="regVisitDate" type="date">
+            </div>
+          </div>
+
+          <button class="primary full">Submit Registration</button>
+        </form>
+
+        <p class="text-center" style="margin-top:17px">
+          <span class="link" onclick="showLogin('user')">← Back to login</span>
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+function updateRegistrationFields() {
+  const role = document.getElementById("regRole").value;
+
+  document.getElementById("studentFields").classList.toggle("hidden", role !== "Student");
+  document.getElementById("visitorFields").classList.toggle("hidden", role !== "Visitor");
+}
+
+function registerUser(event) {
+  event.preventDefault();
+  refreshDB();
+
+  const role = document.getElementById("regRole").value;
+  const username = document.getElementById("regUsername").value.trim();
+
+  if (db.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+    toast("Username already exists.");
+    return;
+  }
+
+  const firstName = document.getElementById("regFirst").value.trim();
+  const lastName = document.getElementById("regLast").value.trim();
+
+  const newUser = {
+    id: uid(role.toUpperCase()),
+    username,
+    password: document.getElementById("regPassword").value,
+    name: firstName + " " + lastName,
+    firstName,
+    lastName,
+    email: document.getElementById("regEmail").value.trim(),
+    role,
+    status: "Pending",
+    token: "",
+    created: new Date().toISOString()
+  };
+
+  if (role === "Student") {
+    newUser.studentNumber = document.getElementById("regStudentNo").value.trim();
+    newUser.course = document.getElementById("regCourse").value.trim();
+    newUser.year = document.getElementById("regYear").value;
+  } else {
+    newUser.purpose = document.getElementById("regPurpose").value.trim();
+    newUser.office = document.getElementById("regOffice").value.trim();
+    newUser.visitDate = document.getElementById("regVisitDate").value;
+  }
+
+  db.users.push(newUser);
+  saveDB();
+
+  addLog("REGISTRATION", newUser.name + " registered as " + role + ".", newUser.id);
+
+  document.getElementById("app").innerHTML = `
+    <div class="container center">
+      <div class="card text-center">
+        <div style="font-size:45px">⏳</div>
+        <h2>Registration Submitted</h2>
+        <p style="margin:12px 0">
+          Your registration is currently <strong>Pending Approval</strong>.
+        </p>
+        <p class="muted">
+          An administrator must review and approve your registration
+          before you can access your QR ID.
+        </p>
+
+        <button class="primary full" style="margin-top:20px" onclick="showLogin('user')">
+          Return to Login
+        </button>
+      </div>
+    </div>
+  `;
+
+  toast("Registration submitted.");
+}
+
+/* ==============================
+   ADMIN PORTAL
+============================== */
+
+function renderAdmin(page) {
+  refreshDB();
+  currentPage = page;
+
+  const main = document.getElementById("app");
+
+  main.innerHTML = `
+    <div class="dashboard">
+      <aside class="sidebar">
+        <h3>ADMINISTRATION</h3>
+        <button class="nav-btn ${page==="dashboard"?"active":""}" onclick="renderAdmin('dashboard')">🏠 Dashboard</button>
+        <button class="nav-btn ${page==="requests"?"active":""}" onclick="renderAdmin('requests')">📋 Registration Requests</button>
+        <button class="nav-btn ${page==="users"?"active":""}" onclick="renderAdmin('users')">👥 User Management</button>
+        <button class="nav-btn ${page==="logs"?"active":""}" onclick="renderAdmin('logs')">📊 System Logs</button>
+      </aside>
+
+      <main class="main" id="adminMain"></main>
+    </div>
+  `;
+
+  const content = document.getElementById("adminMain");
+
+  if (page === "dashboard") {
+    renderAdminDashboard(content);
+  } else if (page === "requests") {
+    renderRequests(content);
+  } else if (page === "users") {
+    renderUsers(content);
+  } else if (page === "logs") {
+    renderLogs(content);
+  }
+}
+
+function renderAdminDashboard(main) {
+  const students = db.users.filter(u => u.role === "Student").length;
+  const visitors = db.users.filter(u => u.role === "Visitor").length;
+  const pending = db.users.filter(u => u.status === "Pending").length;
+  const approved = db.users.filter(u => u.status === "Approved").length;
+
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>Administrator Dashboard</h2>
+      <p class="muted">Welcome, ${escapeHTML(currentUser.name)}.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><p>Total Students</p><h2>${students}</h2></div>
+      <div class="stat"><p>Total Visitors</p><h2>${visitors}</h2></div>
+      <div class="stat"><p>Pending Requests</p><h2>${pending}</h2></div>
+      <div class="stat"><p>Approved Users</p><h2>${approved}</h2></div>
+    </div>
+
+    <div class="card">
+      <h3>Quick Actions</h3>
+      <div class="top-actions">
+        <button class="primary" onclick="renderAdmin('requests')">Review Requests</button>
+        <button class="secondary" onclick="renderAdmin('users')">Manage Users</button>
+        <button class="secondary" onclick="renderAdmin('logs')">View System Logs</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>System Overview</h3>
+      <p class="muted">
+        Manage student and visitor registration requests, monitor account
+        status, and review system activity.
+      </p>
+    </div>
+  `;
+}
+
+function renderRequests(main) {
+  const pending = db.users.filter(u =>
+    ["Student", "Visitor"].includes(u.role) && u.status === "Pending"
+  );
+
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>Registration Requests</h2>
+      <p class="muted">Review and approve or reject student and visitor registrations.</p>
+    </div>
+
+    <div class="card">
+      <h3>Pending Requests: ${pending.length}</h3>
+
+      ${pending.length ? pending.map(u => `
+        <div class="card" style="background:#f7f2e6">
+          <div class="row">
+            <div>
+              <h3>${escapeHTML(u.name)}</h3>
+              <p class="muted">${escapeHTML(u.role)} · ${escapeHTML(u.username)}</p>
+            </div>
+            <span class="badge pending">Pending</span>
+          </div>
+
+          <div class="profile-grid" style="margin:15px 0">
+            <div class="info"><p>Email</p><strong>${escapeHTML(u.email)}</strong></div>
+            <div class="info"><p>Account Type</p><strong>${escapeHTML(u.role)}</strong></div>
+
+            ${u.role === "Student" ? `
+              <div class="info"><p>Student Number</p><strong>${escapeHTML(u.studentNumber)}</strong></div>
+              <div class="info"><p>Course</p><strong>${escapeHTML(u.course)}</strong></div>
+              <div class="info"><p>Year</p><strong>${escapeHTML(u.year)}</strong></div>
+            ` : `
+              <div class="info"><p>Purpose</p><strong>${escapeHTML(u.purpose)}</strong></div>
+              <div class="info"><p>Office / Person</p><strong>${escapeHTML(u.office)}</strong></div>
+              <div class="info"><p>Visit Date</p><strong>${escapeHTML(u.visitDate)}</strong></div>
+            `}
+          </div>
+
+          <div class="actions">
+            <button class="success small" onclick="approveUser('${u.id}')">Approve</button>
+            <button class="danger small" onclick="rejectUser('${u.id}')">Reject</button>
+          </div>
+        </div>
+      `).join("") : `<div class="empty">No pending registration requests.</div>`}
+    </div>
+  `;
+}
+
+function approveUser(id) {
+  refreshDB();
+
+  const user = db.users.find(u => u.id === id);
+  if (!user) return;
+
+  user.status = "Approved";
+  user.token = uid("QR");
+
+  saveDB();
+  addLog("APPROVED", user.name + " was approved.", user.id);
+
+  toast("Account approved!");
+  renderAdmin("requests");
+}
+
+function rejectUser(id) {
+  refreshDB();
+
+  const user = db.users.find(u => u.id === id);
+  if (!user) return;
+
+  user.status = "Rejected";
+  user.token = "";
+
+  saveDB();
+  addLog("REJECTED", user.name + " was rejected.", user.id);
+
+  toast("Registration rejected.");
+  renderAdmin("requests");
+}
+
+function renderUsers(main) {
+  const list = db.users.filter(u => ["Student", "Visitor"].includes(u.role));
+
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>User Management</h2>
+      <p class="muted">View student and visitor accounts.</p>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Username</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(u => `
+              <tr>
+                <td>${escapeHTML(u.name)}</td>
+                <td>${escapeHTML(u.username)}</td>
+                <td>${escapeHTML(u.role)}</td>
+                <td><span class="badge ${u.status.toLowerCase()}">${escapeHTML(u.status)}</span></td>
+                <td>
+                  <button class="danger small" onclick="deleteUser('${u.id}')">Delete</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function deleteUser(id) {
+  if (!confirm("Delete this account?")) return;
+
+  refreshDB();
+  const user = db.users.find(u => u.id === id);
+
+  db.users = db.users.filter(u => u.id !== id);
+  saveDB();
+
+  addLog("DELETED", (user ? user.name : id) + " account deleted.", id);
+
+  toast("User deleted.");
+  renderAdmin("users");
+}
+
+function renderLogs(main) {
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>System Activity Logs</h2>
+      <p class="muted">Records of account and system activities.</p>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date / Time</th>
+              <th>Actor</th>
+              <th>Activity</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${db.logs.length ? db.logs.map(log => `
+              <tr>
+                <td>${escapeHTML(log.time)}</td>
+                <td>${escapeHTML(log.actor)}</td>
+                <td>${escapeHTML(log.action)}</td>
+                <td>${escapeHTML(log.details)}</td>
+              </tr>
+            `).join("") : `
+              <tr><td colspan="4" class="empty">No activity recorded yet.</td></tr>
+            `}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ==============================
+   PERSONNEL PORTAL
+============================== */
+
+function renderPersonnel(page) {
+  refreshDB();
+  currentPage = page;
+
+  document.getElementById("app").innerHTML = `
+    <div class="dashboard">
+      <aside class="sidebar">
+        <h3>PERSONNEL</h3>
+        <button class="nav-btn ${page==="dashboard"?"active":""}" onclick="renderPersonnel('dashboard')">🏠 Dashboard</button>
+        <button class="nav-btn ${page==="verify"?"active":""}" onclick="renderPersonnel('verify')">🔎 QR Verification</button>
+        <button class="nav-btn ${page==="logs"?"active":""}" onclick="renderPersonnel('logs')">📋 Verification Logs</button>
+      </aside>
+
+      <main class="main" id="personnelMain"></main>
+    </div>
+  `;
+
+  const main = document.getElementById("personnelMain");
+
+  if (page === "dashboard") {
+    renderPersonnelDashboard(main);
+  } else if (page === "verify") {
+    renderVerification(main);
+  } else if (page === "logs") {
+    renderPersonnelLogs(main);
+  }
+}
+
+function renderPersonnelDashboard(main) {
+  const approved = db.users.filter(u => u.status === "Approved").length;
+
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>Personnel Dashboard</h2>
+      <p class="muted">Welcome, ${escapeHTML(currentUser.name)}.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><p>Approved Accounts</p><h2>${approved}</h2></div>
+      <div class="stat"><p>Verification Logs</p><h2>${db.logs.filter(l=>l.action==="VERIFICATION").length}</h2></div>
+    </div>
+
+    <div class="card">
+      <h3>QR / ID Verification</h3>
+      <p class="muted">
+        Enter the QR token, student number, username, or user ID
+        to check the account's registration status.
+      </p>
+      <button class="primary" style="margin-top:15px" onclick="renderPersonnel('verify')">
+        Start Verification
+      </button>
+    </div>
+  `;
+}
+
+function renderVerification(main) {
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>QR / ID Verification</h2>
+      <p class="muted">Search for a registered student or visitor.</p>
+    </div>
+
+    <div class="card">
+      <form onsubmit="verifyAccount(event)">
+        <div class="field">
+          <label>QR Token / Student Number / Username / ID</label>
+          <input id="verifyInput" placeholder="Enter or paste identifier" required>
+        </div>
+
+        <button class="primary">Verify Account</button>
+      </form>
+    </div>
+
+    <div id="verificationResult"></div>
+  `;
+}
+
+function verifyAccount(event) {
+  event.preventDefault();
+  refreshDB();
+
+  const input = document.getElementById("verifyInput").value.trim();
+
+  const user = db.users.find(u =>
+    u.token === input ||
+    u.studentNumber === input ||
+    u.username.toLowerCase() === input.toLowerCase() ||
+    u.id === input
+  );
+
+  const result = document.getElementById("verificationResult");
+
+  if (!user) {
+    result.innerHTML = `
+      <div class="card">
+        <h3 style="color:var(--red)">❌ Record Not Found</h3>
+        <p>No matching account was found in the demo database.</p>
+      </div>
+    `;
+
+    addLog("VERIFICATION", "Unmatched identifier entered: " + input);
+    return;
+  }
+
+  const approved = user.status === "Approved";
+
+  result.innerHTML = `
+    <div class="card">
+      <h3>${approved ? "✅ Account Found" : "⚠️ Account Found"}</h3>
+
+      <div class="profile-grid">
+        <div class="info"><p>Name</p><strong>${escapeHTML(user.name)}</strong></div>
+        <div class="info"><p>Role</p><strong>${escapeHTML(user.role)}</strong></div>
+        <div class="info"><p>Account Status</p><strong>${escapeHTML(user.status)}</strong></div>
+        <div class="info"><p>Account ID</p><strong>${escapeHTML(user.id)}</strong></div>
+
+        ${user.role === "Student" ? `
+          <div class="info"><p>Student Number</p><strong>${escapeHTML(user.studentNumber)}</strong></div>
+          <div class="info"><p>Course</p><strong>${escapeHTML(user.course)}</strong></div>
+          <div class="info"><p>Year Level</p><strong>${escapeHTML(user.year)}</strong></div>
+        ` : ""}
+
+        ${user.role === "Visitor" ? `
+          <div class="info"><p>Purpose of Visit</p><strong>${escapeHTML(user.purpose)}</strong></div>
+          <div class="info"><p>Office / Person</p><strong>${escapeHTML(user.office)}</strong></div>
+          <div class="info"><p>Visit Date</p><strong>${escapeHTML(user.visitDate)}</strong></div>
+        ` : ""}
+      </div>
+
+      <div style="margin-top:17px">
+        <span class="badge ${user.status.toLowerCase()}">${escapeHTML(user.status)}</span>
+      </div>
+
+      <p style="margin-top:15px;font-size:13px">
+        ${approved
+          ? "Account is approved. Personnel may continue the normal campus verification procedure."
+          : "Account is not approved. Further review is required."}
+      </p>
+    </div>
+  `;
+
+  addLog(
+    "VERIFICATION",
+    "Personnel verified " + user.name + " (" + user.status + ").",
+    user.id
+  );
+}
+
+function renderPersonnelLogs(main) {
+  const logs = db.logs.filter(l => l.action === "VERIFICATION");
+
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>Verification Logs</h2>
+      <p class="muted">Recent account verification activity.</p>
+    </div>
+
+    <div class="card">
+      ${logs.length ? logs.map(log => `
+        <div class="log-item">
+          <p><strong>${escapeHTML(log.actor)}</strong></p>
+          <p>${escapeHTML(log.details)}</p>
+          <small>${escapeHTML(log.time)}</small>
+        </div>
+      `).join("") : `<div class="empty">No verification activity yet.</div>`}
+    </div>
+  `;
+}
+
+/* ==============================
+   STUDENT / VISITOR PORTAL
+============================== */
+
+function renderUser(page) {
+  refreshDB();
+  currentPage = page;
+
+  document.getElementById("app").innerHTML = `
+    <div class="dashboard">
+      <aside class="sidebar">
+        <h3>USER PORTAL</h3>
+        <button class="nav-btn ${page==="dashboard"?"active":""}" onclick="renderUser('dashboard')">🏠 Dashboard</button>
+        <button class="nav-btn ${page==="profile"?"active":""}" onclick="renderUser('profile')">👤 My Profile</button>
+        <button class="nav-btn ${page==="qr"?"active":""}" onclick="renderUser('qr')">📱 My QR ID</button>
+        <button class="nav-btn ${page==="logs"?"active":""}" onclick="renderUser('logs')">📋 My Activity</button>
+      </aside>
+
+      <main class="main" id="userMain"></main>
+    </div>
+  `;
+
+  const main = document.getElementById("userMain");
+
+  if (page === "dashboard") {
+    renderUserDashboard(main);
+  } else if (page === "profile") {
+    renderUserProfile(main);
+  } else if (page === "qr") {
+    renderUserQR(main);
+  } else if (page === "logs") {
+    renderUserLogs(main);
+  }
+}
+
+function renderUserDashboard(main) {
+  const approved = currentUser.status === "Approved";
+
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>Welcome, ${escapeHTML(currentUser.name)}!</h2>
+      <p class="muted">${escapeHTML(currentUser.role)} Dashboard</p>
+    </div>
+
+    <div class="card">
+      <h3>Account Status</h3>
+      <span class="badge ${currentUser.status.toLowerCase()}">${escapeHTML(currentUser.status)}</span>
+
+      <p style="margin-top:13px;font-size:13px">
+        ${approved
+          ? "Your account is approved. Your QR identification is available."
+          : currentUser.status === "Pending"
+            ? "Your account is waiting for administrator approval. Your QR ID is not yet available."
+            : "Your registration has been rejected. Please contact the appropriate office for assistance."}
+      </p>
+    </div>
+
+    ${currentUser.role === "Student" ? `
+      <div class="card">
+        <h3>Student Information</h3>
+        <div class="profile-grid">
+          <div class="info"><p>Student Number</p><strong>${escapeHTML(currentUser.studentNumber)}</strong></div>
+          <div class="info"><p>Course</p><strong>${escapeHTML(currentUser.course)}</strong></div>
+          <div class="info"><p>Year Level</p><strong>${escapeHTML(currentUser.year)}</strong></div>
+        </div>
+      </div>
+    ` : `
+      <div class="card">
+        <h3>Visit Information</h3>
+        <div class="profile-grid">
+          <div class="info"><p>Purpose</p><strong>${escapeHTML(currentUser.purpose)}</strong></div>
+          <div class="info"><p>Office / Person</p><strong>${escapeHTML(currentUser.office)}</strong></div>
+          <div class="info"><p>Visit Date</p><strong>${escapeHTML(currentUser.visitDate)}</strong></div>
+        </div>
+      </div>
+    `}
+
+    <div class="card">
+      <h3>Quick Actions</h3>
+      <div class="top-actions">
+        <button class="primary" onclick="renderUser('qr')">View QR ID</button>
+        <button class="secondary" onclick="renderUser('profile')">View Profile</button>
+        <button class="secondary" onclick="renderUser('logs')">Activity History</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderUserProfile(main) {
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>My Profile</h2>
+      <p class="muted">Your registered account information.</p>
+    </div>
+
+    <div class="card">
+      <div class="profile-grid">
+        <div class="info"><p>Full Name</p><strong>${escapeHTML(currentUser.name)}</strong></div>
+        <div class="info"><p>Username</p><strong>${escapeHTML(currentUser.username)}</strong></div>
+        <div class="info"><p>Email</p><strong>${escapeHTML(currentUser.email)}</strong></div>
+        <div class="info"><p>Account Type</p><strong>${escapeHTML(currentUser.role)}</strong></div>
+        <div class="info"><p>Account ID</p><strong>${escapeHTML(currentUser.id)}</strong></div>
+        <div class="info"><p>Status</p><strong>${escapeHTML(currentUser.status)}</strong></div>
+
+        ${currentUser.role === "Student" ? `
+          <div class="info"><p>Student Number</p><strong>${escapeHTML(currentUser.studentNumber)}</strong></div>
+          <div class="info"><p>Course</p><strong>${escapeHTML(currentUser.course)}</strong></div>
+          <div class="info"><p>Year</p><strong>${escapeHTML(currentUser.year)}</strong></div>
+        ` : `
+          <div class="info"><p>Purpose</p><strong>${escapeHTML(currentUser.purpose)}</strong></div>
+          <div class="info"><p>Office / Person</p><strong>${escapeHTML(currentUser.office)}</strong></div>
+          <div class="info"><p>Visit Date</p><strong>${escapeHTML(currentUser.visitDate)}</strong></div>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function renderUserQR(main) {
+  const approved = currentUser.status === "Approved" && currentUser.token;
+
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>My QR Identification</h2>
+      <p class="muted">Your QR identification code.</p>
+    </div>
+
+    <div class="card qr-area">
+      ${approved ? `
+        <h3>Approved QR ID</h3>
+        <div class="qr-box"><div id="qrCode"></div></div>
+        <h3>${escapeHTML(currentUser.name)}</h3>
+        <p class="muted">${escapeHTML(currentUser.role)}</p>
+        ${currentUser.role === "Student" ? `
+          <p class="muted">${escapeHTML(currentUser.studentNumber)}</p>
+        ` : ""}
+        <p style="margin-top:12px">
+          <span class="badge approved">Approved</span>
+        </p>
+        <p class="muted" style="margin-top:13px">
+          Present your official ID and QR code to authorized personnel.
+        </p>
+      ` : `
+        <div style="font-size:40px">⏳</div>
+        <h3>QR ID Unavailable</h3>
+        <p class="muted">
+          Your QR identification will become available after your
+          registration is approved by the administrator.
+        </p>
+        <p style="margin-top:12px">
+          <span class="badge ${currentUser.status.toLowerCase()}">${escapeHTML(currentUser.status)}</span>
+        </p>
+      `}
+    </div>
+  `;
+
+  if (approved) {
+    setTimeout(() => {
+      const target = document.getElementById("qrCode");
+      if (target && window.QRCode) {
+        target.innerHTML = "";
+        new QRCode(target, {
+          text: currentUser.token,
+          width: 190,
+          height: 190,
+          colorDark: "#352517",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } else if (target) {
+        target.innerHTML = "<p>QR library unavailable. Connect to the internet and reload.</p>";
+      }
+    }, 100);
+  }
+}
+
+function renderUserLogs(main) {
+  const logs = db.logs.filter(l => l.userId === currentUser.id);
+
+  main.innerHTML = `
+    <div class="welcome">
+      <h2>My Activity</h2>
+      <p class="muted">Your account activity history.</p>
+    </div>
+
+    <div class="card">
+      ${logs.length ? logs.map(log => `
+        <div class="log-item">
+          <p><strong>${escapeHTML(log.action)}</strong></p>
+          <p>${escapeHTML(log.details)}</p>
+          <small>${escapeHTML(log.time)}</small>
+        </div>
+      `).join("") : `<div class="empty">No personal activity recorded.</div>`}
+    </div>
+  `;
+}
+
+/* ==============================
+   LOGOUT
+============================== */
+
+function logout() {
+  if (currentUser) {
+    addLog("LOGOUT", currentUser.name + " logged out.", currentUser.id);
+  }
+
+  currentUser = null;
+  currentPortal = "";
+
+  document.getElementById("logoutBtn").classList.add("hidden");
+
+  showPortalSelection();
+}
+
+/* ==============================
+   START APPLICATION
+============================== */
+
+showPortalSelection();
+</script>
+
+</body>
+</html>
